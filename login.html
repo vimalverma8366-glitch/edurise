@@ -101,40 +101,86 @@ button {
 
 </div>
 
-<script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+import {
+    getAuth,
+    signInWithEmailAndPassword
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+import {
+    getFirestore,
+    doc,
+    getDoc
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyBbJ6roOz2Blil5efEbiEgOPBKNinwgNU4",
+    authDomain: "edurise-57d17.firebaseapp.com",
+    projectId: "edurise-57d17",
+    storageBucket: "edurise-57d17.firebasestorage.app",
+    messagingSenderId: "923598254709",
+    appId: "1:923598254709:web:47a19a6edcb724437d3e3c",
+    measurementId: "G-5MWSKBLDJN"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
 document.getElementById("loginForm")
-.addEventListener("submit", function(event) {
+.addEventListener("submit", async function(event) {
 
     event.preventDefault();
 
     const email = document.getElementById("email").value.trim();
-
-    const userData = localStorage.getItem("eduriseUser");
+    const password = document.getElementById("password").value;
     const message = document.getElementById("message");
 
-    if (!userData) {
+    message.textContent = "Login ho raha hai...";
+
+    try {
+        const result = await signInWithEmailAndPassword(
+            auth, email, password
+        );
+
+        const user = result.user;
+
+        const profile = await getDoc(
+            doc(db, "students", user.uid)
+        );
+
+        if (!profile.exists()) {
+            message.textContent = "Student profile nahi mila.";
+            return;
+        }
+
+        localStorage.setItem(
+            "eduriseUser",
+            JSON.stringify(profile.data())
+        );
+
+        message.style.color = "green";
+        message.textContent = "Login Successful!";
+
+        setTimeout(function() {
+            window.location.href = "dashboard.html";
+        }, 1000);
+
+    } catch (error) {
         message.style.color = "red";
-        message.textContent = "Pehle Signup Profile banayein.";
-        return;
+
+        if (error.code === "auth/invalid-credential") {
+            message.textContent = "Email ya Password galat hai.";
+        } else {
+            message.textContent = "Login Error: " + error.message;
+        }
     }
-
-    const user = JSON.parse(userData);
-
-    if (email !== user.email) {
-        message.style.color = "red";
-        message.textContent = "Email match nahi hua!";
-        return;
-    }
-
-    message.style.color = "green";
-    message.textContent = "Demo Login Successful!";
-
-    setTimeout(function() {
-        window.location.href = "dashboard.html";
-    }, 1000);
-
 });
 </script>
+
 
 </body>
 </html>
