@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduRise - SSC CGL</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f3f6fc;
+    color: #172554;
+}
+
+header {
+    background: #123c85;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+nav {
+    background: #0b2860;
+    padding: 14px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 12px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 25px 15px;
+}
+
+.hero {
+    background: linear-gradient(120deg,#1553ae,#4389ed);
+    color: white;
+    padding: 35px 20px;
+    border-radius: 14px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.hero h2 {
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.info {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.subjects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+    gap: 18px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000012;
+}
+
+.card h3 {
+    margin-bottom: 12px;
+    color: #174b9b;
+}
+
+.card p {
+    color: #64748b;
+    margin-bottom: 15px;
+}
+
+button {
+    background: #1761c5;
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0b3b83;
+}
+
+footer {
+    background: #123c85;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 35px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>EduRise</h1>
+    <p>SSC CGL Examination Preparation</p>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="ssc-cgl.html">SSC CGL</a>
+</nav>
+
+<div class="container">
+
+<section class="hero">
+    <h2>SSC CGL Mock Test</h2>
+    <p>अपनी तैयारी को परखें और सफलता की ओर बढ़ें।</p>
+</section>
+
+<section class="info">
+    <h2>SSC CGL Practice Test</h2>
+    <p>चारों विषयों की तैयारी एक ही प्लेटफॉर्म पर करें।</p>
+    <p>प्रत्येक विषय में 25 अभ्यास प्रश्न।</p>
+</section>
+
+<div class="subjects">
+
+    <div class="card">
+        <h3>🧠 Reasoning</h3>
+        <p>25 Questions</p>
+        <button onclick="startSubject('Reasoning')">Start Test</button>
+    </div>
+
+    <div class="card">
+        <h3>🌍 General Awareness</h3>
+        <p>25 Questions</p>
+        <button onclick="startSubject('GK/GS')">Start Test</button>
+    </div>
+
+    <div class="card">
+        <h3>🔢 Quantitative Aptitude</h3>
+        <p>25 Questions</p>
+        <button onclick="startSubject('Maths')">Start Test</button>
+    </div>
+
+    <div class="card">
+        <h3>📚 English</h3>
+        <p>25 Questions</p>
+        <button onclick="startSubject('English')">Start Test</button>
+    </div>
+    <div class="card">
+        <h3>🏆 SSC CGL Full Mock Test</h3>
+        <p>100 Questions | 60 Minutes</p>
+        <button onclick="startSubject('Full Mock')">
+            Start Full Mock
+        </button>
+    </div>
+</div>
+
+</div>
+
+<footer>
+    <p>© 2026 EduRise | Learn • Practice • Succeed</p>
+</footer>
+
+
+<script>
+function startSubject(subject) {
+    if (subject === "English") {
+        window.location.href = "english.html";
+    }
+    else if (subject === "Reasoning") {
+        window.location.href = "reasoning.html";
+    }
+    else if (subject === "Maths") {
+        window.location.href = "maths.html";
+    }
+    else if (subject === "GK/GS") {
+        window.location.href = "gk.html";
+    }
+    else if (subject === "Full Mock") {
+        window.location.href = "full-mock.html";
+    }
+}
+</script>
+
+
+</body>
+</html>

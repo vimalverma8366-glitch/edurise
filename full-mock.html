@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduRise - SSC CGL Full Mock</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f1f5f9;color:#172554}
+header{background:#123b80;color:white;padding:18px;text-align:center}
+header h2{margin:0}
+.info{display:flex;justify-content:space-around;flex-wrap:wrap;background:white;padding:14px;gap:10px}
+.info span{font-weight:bold}
+#timer{color:#dc2626;font-size:20px}
+.container{max-width:1100px;margin:20px auto;padding:12px;display:grid;grid-template-columns:1fr 270px;gap:15px}
+.panel,.side{background:white;padding:20px;border-radius:12px;box-shadow:0 2px 8px #0001}
+.subject{color:#2563eb;font-weight:bold;margin-bottom:15px}
+#question{font-size:19px;line-height:1.5;margin:20px 0}
+.option{display:block;border:1px solid #cbd5e1;padding:13px;margin:10px 0;border-radius:8px;cursor:pointer}
+.option:hover{background:#eff6ff}
+.option input{margin-right:10px}
+.buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+button{border:0;border-radius:7px;padding:11px 15px;cursor:pointer;font-weight:bold;background:#2563eb;color:white}
+button:hover{opacity:.85}
+.review{background:#d97706}
+.clear{background:#64748b}
+.submit{background:#dc2626}
+.palette{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:15px}
+.palette button{padding:10px 3px;background:#cbd5e1;color:#111827}
+.palette button.answered{background:#16a34a;color:white}
+.palette button.marked{background:#d97706;color:white}
+.palette button.current{outline:3px solid #2563eb}
+.legend{font-size:12px;line-height:2}
+#result{display:none;max-width:850px;margin:20px auto;background:white;padding:22px;border-radius:12px}
+.subject-result{padding:12px;background:#eff6ff;margin:8px 0;border-radius:8px}
+.explain{border-bottom:1px solid #ddd;padding:12px 0}
+@media(max-width:700px){.container{grid-template-columns:1fr}.side{order:-1}.palette{grid-template-columns:repeat(10,1fr)}}
+</style>
+</head>
+<body>
+
+<header>
+<h2>EduRise</h2>
+<p>SSC CGL Full Mock Test</p>
+</header>
+
+<div class="info">
+<span>कुल प्रश्न: 100</span>
+<span>समय: 60 मिनट</span>
+<span id="timer">60:00</span>
+</div>
+
+<div class="container" id="testArea">
+<div class="panel">
+<div class="subject" id="subject"></div>
+<div id="question"></div>
+<div id="options"></div>
+<div class="buttons">
+<button class="clear" onclick="clearAnswer()">Clear</button>
+<button class="review" onclick="markReview()">Mark for Review</button>
+<button onclick="previous()">Previous</button>
+<button onclick="next()">Next</button>
+<button class="submit" onclick="submitTest(false)">Submit Test</button>
+</div>
+</div>
+
+<div class="side">
+<h3>Question Palette</h3>
+<div class="legend">
+🟩 Answered &nbsp; 🟧 Review<br>
+⬜ Not Answered &nbsp; 🔵 Current
+</div>
+<div class="palette" id="palette"></div>
+</div>
+</div>
+
+<div id="result"></div>
+
+<script>
+const sections = {
+"Reasoning":[
+["श्रृंखला पूरी करें: 2, 4, 6, 8, ?",["9","10","12","14"],1],
+["यदि CAT = DBU, तो DOG = ?",["EPH","FQI","CNG","EOG"],0],
+["विषम चुनें।",["सेब","आम","आलू","केला"],2],
+["एक वर्ष में कितने महीने होते हैं?",["10","11","12","13"],2],
+["उत्तर दिशा के विपरीत दिशा कौन सी है?",["पूर्व","पश्चिम","दक्षिण","उत्तर"],2],
+["5, 10, 15, 20, ?",["22","25","30","35"],1],
+["यदि A=1, B=2 तो D=?",["2","3","4","5"],2],
+["विषम संख्या चुनें।",["2","4","7","8"],2],
+["एक सप्ताह में कितने दिन होते हैं?",["5","6","7","8"],2],
+["कलम : लिखना :: चाकू : ?",["काटना","पढ़ना","चलना","सोना"],0],
+["10, 20, 30, 40, ?",["45","50","55","60"],1],
+["विषम चुनें।",["वर्ग","त्रिभुज","वृत्त","आम"],3],
+["यदि आज सोमवार है तो 3 दिन बाद कौन सा दिन होगा?",["बुधवार","गुरुवार","शुक्रवार","शनिवार"],1],
+["पुस्तक : पढ़ना :: भोजन : ?",["पीना","खाना","लिखना","देखना"],1],
+["1, 4, 9, 16, ?",["20","24","25","36"],2],
+["अंग्रेजी वर्णमाला में M का स्थान क्या है?",["11","12","13","14"],2],
+["विषम चुनें।",["लाल","नीला","हरा","कुर्सी"],3],
+["3, 6, 12, 24, ?",["36","42","48","50"],2],
+["पूर्व की विपरीत दिशा?",["उत्तर","दक्षिण","पश्चिम","पूर्व"],2],
+["यदि 2=4, 3=9, 4=16 तो 5=?",["20","25","30","15"],1],
+["एक दर्जन में कितनी वस्तुएँ होती हैं?",["10","11","12","15"],2],
+["A, C, E, G, ?",["H","I","J","K"],1],
+["विषम चुनें।",["जनवरी","मार्च","मई","रविवार"],3],
+["8, 16, 24, 32, ?",["36","40","42","48"],1],
+["पिता की बहन को क्या कहते हैं?",["मौसी","बुआ","चाची","मामी"],1]
+],
+"GK/GS":[
+["भारत की राजधानी क्या है?",["मुंबई","नई दिल्ली","जयपुर","लखनऊ"],1],
+["भारतीय संविधान कब लागू हुआ?",["1947","1949","1950","1952"],2],
+["भारत के प्रथम राष्ट्रपति कौन थे?",["नेहरू","डॉ. राजेंद्र प्रसाद","पटेल","राधाकृष्णन"],1],
+["ताजमहल कहाँ स्थित है?",["दिल्ली","आगरा","जयपुर","लखनऊ"],1],
+["भारत का राष्ट्रीय पशु कौन है?",["शेर","हाथी","बाघ","हिरण"],2],
+["पृथ्वी का प्राकृतिक उपग्रह कौन है?",["सूर्य","चंद्रमा","मंगल","शुक्र"],1],
+["जल का रासायनिक सूत्र क्या है?",["CO2","H2O","O2","NaCl"],1],
+["भारत का राष्ट्रीय गान किसने लिखा?",["प्रेमचंद","रवींद्रनाथ टैगोर","गांधी","निराला"],1],
+["लोकसभा का सामान्य कार्यकाल कितना है?",["4 वर्ष","5 वर्ष","6 वर्ष","7 वर्ष"],1],
+["भारत में हरित क्रांति का संबंध किससे है?",["दूध","कृषि","मछली","उद्योग"],1],
+["मानव शरीर में रक्त को पंप कौन करता है?",["फेफड़ा","हृदय","गुर्दा","यकृत"],1],
+["सौरमंडल का सबसे बड़ा ग्रह कौन है?",["पृथ्वी","मंगल","बृहस्पति","शनि"],2],
+["पंचायती राज किस संविधान संशोधन से जुड़ा है?",["42वाँ","44वाँ","73वाँ","86वाँ"],2],
+["भारत छोड़ो आंदोलन कब शुरू हुआ?",["1930","1942","1947","1920"],1],
+["पौधे प्रकाश संश्लेषण में कौन सी गैस लेते हैं?",["ऑक्सीजन","नाइट्रोजन","कार्बन डाइऑक्साइड","हाइड्रोजन"],2],
+["भारत की सबसे लंबी नदी कौन सी है?",["गोदावरी","गंगा","नर्मदा","कावेरी"],1],
+["RBI की स्थापना कब हुई?",["1935","1947","1950","1969"],0],
+["मानव शरीर की सबसे बड़ी ग्रंथि कौन सी है?",["अग्न्याशय","यकृत","थायरॉइड","पिट्यूटरी"],1],
+["कंप्यूटर का मस्तिष्क किसे कहते हैं?",["RAM","CPU","Monitor","Keyboard"],1],
+["विश्व पर्यावरण दिवस कब मनाया जाता है?",["5 जून","15 अगस्त","2 अक्टूबर","10 दिसंबर"],0],
+["भारत का राष्ट्रीय फूल कौन सा है?",["गुलाब","कमल","चमेली","सूरजमुखी"],1],
+["संविधान सभा के अध्यक्ष कौन थे?",["डॉ. राजेंद्र प्रसाद","अंबेडकर","नेहरू","पटेल"],0],
+["विटामिन C का अच्छा स्रोत कौन है?",["नींबू","चावल","घी","नमक"],0],
+["किस ग्रह को लाल ग्रह कहते हैं?",["शुक्र","मंगल","बुध","शनि"],1],
+["भारत में योजना आयोग की स्थापना कब हुई?",["1947","1950","1952","1960"],1]
+],
+"Maths":[
+["25 + 35 = ?",["50","55","60","65"],2],
+["100 का 20% कितना है?",["10","15","20","25"],2],
+["12 × 8 = ?",["86","96","108","88"],1],
+["144 का वर्गमूल क्या है?",["10","11","12","14"],2],
+["200 का 25% कितना है?",["25","40","50","75"],2],
+["एक वस्तु 100 रुपये में खरीदी और 120 में बेची। लाभ?",["10","15","20","25"],2],
+["15 और 25 का औसत क्या है?",["15","20","25","30"],1],
+["3/4 का प्रतिशत कितना है?",["25%","50%","75%","80%"],2],
+["एक घंटे में कितने मिनट होते हैं?",["30","45","60","90"],2],
+["50 का 10% कितना है?",["2","5","10","15"],1],
+["18 × 5 = ?",["80","85","90","95"],2],
+["200 - 75 = ?",["115","125","135","145"],1],
+["10, 20 और 30 का औसत?",["15","20","25","30"],1],
+["यदि x+5=12 तो x=?",["5","6","7","8"],2],
+["2 का घन कितना है?",["4","6","8","10"],2],
+["1 किलोमीटर में कितने मीटर होते हैं?",["100","500","1000","1500"],2],
+["60 का 50% कितना है?",["20","25","30","35"],2],
+["5² + 3² = ?",["25","34","35","36"],1],
+["12 और 18 का HCF क्या है?",["3","6","9","12"],1],
+["10 और 15 का LCM क्या है?",["20","25","30","45"],2],
+["एक वस्तु 500 में खरीदी और 450 में बेची। हानि?",["25","40","50","60"],2],
+["7 × 9 = ?",["56","63","72","81"],1],
+["1/2 + 1/4 = ?",["1/4","1/2","3/4","1"],2],
+["80 का 25% कितना है?",["10","15","20","25"],2],
+["एक वर्ग की भुजा 5 सेमी है। क्षेत्रफल?",["10","20","25","30"],2]
+],
+"English":[
+["Choose the synonym of Happy.",["Sad","Glad","Angry","Weak"],1],
+["Choose the antonym of Hot.",["Warm","Cold","Heat","Fire"],1],
+["He ___ to school daily.",["go","goes","going","gone"],1],
+["Choose the correct spelling.",["Beautifull","Beautiful","Beutiful","Butifull"],1],
+["Plural of Child is:",["Childs","Children","Childes","Childrens"],1],
+["She is ___ honest girl.",["a","an","the","no article"],1],
+["Past tense of Go is:",["Goed","Gone","Went","Going"],2],
+["Synonym of Big is:",["Small","Large","Tiny","Short"],1],
+["Antonym of Early is:",["Soon","Late","Quick","Fast"],1],
+["I have ___ apple.",["a","an","the","no article"],1],
+["Choose the noun.",["Run","Beautiful","Honesty","Quickly"],2],
+["Choose the verb.",["Book","Write","Blue","Tall"],1],
+["He is good ___ Maths.",["in","at","on","by"],1],
+["Opposite of Ancient is:",["Old","Modern","Past","Historic"],1],
+["She ___ singing now.",["is","are","am","be"],0],
+["Synonym of Begin is:",["End","Start","Stop","Finish"],1],
+["Correct spelling:",["Recieve","Receive","Receeve","Receve"],1],
+["They ___ playing cricket.",["is","am","are","be"],2],
+["Antonym of Victory is:",["Win","Success","Defeat","Glory"],2],
+["A person who teaches is a:",["Doctor","Teacher","Farmer","Driver"],1],
+["He has lived here ___ 2020.",["for","since","from","by"],1],
+["Choose the adjective.",["Slowly","Beautiful","Run","Eat"],1],
+["The sun ___ in the east.",["rise","rises","rising","risen"],1],
+["Synonym of Intelligent is:",["Clever","Foolish","Weak","Lazy"],0],
+["Antonym of Accept is:",["Receive","Reject","Allow","Agree"],1]
+]
+};
+
+let questions=[];
+Object.keys(sections).forEach(subject=>{
+sections[subject].forEach((q,i)=>{
+questions.push({
+subject:subject,
+q:q[0],
+options:q[1],
+answer:q[2],
+explanation:"सही उत्तर: "+q[1][q[2]]
+});
+});
+});
+
+let current=0;
+let answers=Array(100).fill(null);
+let marked=Array(100).fill(false);
+let finished=false;
+let seconds=3600;
+
+function showQuestion(){
+if(finished)return;
+let q=questions[current];
+document.getElementById("subject").innerText=q.subject+" | प्रश्न "+(current+1)+" / 100";
+document.getElementById("question").innerText=q.q;
+document.getElementById("options").innerHTML=q.options.map((op,i)=>
+`<label class="option"><input type="radio" name="answer" value="${i}" ${answers[current]===i?"checked":""} onchange="selectAnswer(${i})">${op}</label>`
+).join("");
+drawPalette();
+}
+function selectAnswer(i){answers[current]=i;drawPalette();}
+function drawPalette(){
+document.getElementById("palette").innerHTML=questions.map((q,i)=>{
+let cls=marked[i]?"marked":answers[i]!==null?"answered":"";
+if(i===current)cls+=" current";
+return `<button class="${cls}" onclick="jump(${i})">${i+1}</button>`;
+}).join("");
+}
+function jump(i){current=i;showQuestion();}
+function next(){if(current<99){current++;showQuestion();}}
+function previous(){if(current>0){current--;showQuestion();}}
+function clearAnswer(){answers[current]=null;showQuestion();}
+function markReview(){marked[current]=true;next();}
+function submitTest(auto){
+if(finished)return;
+if(!auto&&!confirm("क्या आप टेस्ट जमा करना चाहते हैं?"))return;
+finished=true;
+clearInterval(clock);
+let correct=0,wrong=0,unanswered=0;
+let subjectStats={};
+Object.keys(sections).forEach(s=>subjectStats[s]={correct:0,wrong:0,unanswered:0,score:0});
+questions.forEach((q,i)=>{
+let st=subjectStats[q.subject];
+if(answers[i]===null){unanswered++;st.unanswered++;}
+else if(answers[i]===q.answer){correct++;st.correct++;st.score+=2;}
+else{wrong++;st.wrong++;st.score-=0.5;}
+});
+let score=correct*2-wrong*0.5;
+let history=JSON.parse(localStorage.getItem("eduriseHistory")||"[]");
+history.push({
+subject:"SSC CGL Full Mock",
+score:score,total:200,correct:correct,wrong:wrong,
+unanswered:unanswered,date:new Date().toLocaleString("en-IN")
+});
+localStorage.setItem("eduriseHistory",JSON.stringify(history));
+
+document.getElementById("testArea").style.display="none";
+let html=`<h2>EduRise - Test Result</h2>
+<h3>आपका स्कोर: ${score} / 200</h3>
+<p>सही उत्तर: ${correct} | गलत उत्तर: ${wrong} | छोड़े गए: ${unanswered}</p>
+<h3>विषय के अनुसार परिणाम</h3>`;
+Object.keys(subjectStats).forEach(s=>{
+let x=subjectStats[s];
+html+=`<div class="subject-result"><b>${s}</b><br>
+सही: ${x.correct} | गलत: ${x.wrong} | छोड़े: ${x.unanswered}<br>
+स्कोर: ${x.score}</div>`;
+});
+html+=`<h3>Answer Review</h3>`;
+questions.forEach((q,i)=>{
+html+=`<div class="explain"><b>${i+1}. ${q.q}</b><br>
+आपका उत्तर: ${answers[i]===null?"नहीं दिया":q.options[answers[i]]}<br>
+सही उत्तर: ${q.options[q.answer]}<br>
+${q.explanation}</div>`;
+});
+html+=`<button onclick="location.reload()">नया टेस्ट शुरू करें</button>`;
+let result=document.getElementById("result");
+result.innerHTML=html;
+result.style.display="block";
+window.scrollTo(0,0);
+}
+let clock=setInterval(()=>{
+if(finished)return;
+seconds--;
+let m=Math.floor(seconds/60);
+let s=seconds%60;
+document.getElementById("timer").innerText=
+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+if(seconds<=0)submitTest(true);
+},1000);
+showQuestion();
+</script>
+</body>
+</html>

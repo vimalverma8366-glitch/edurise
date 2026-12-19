@@ -1,0 +1,668 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduRise - English Mock Test</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f5fb;
+    color: #17233b;
+}
+
+header {
+    background: #10264f;
+    color: white;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #ffc857;
+}
+
+.header-info {
+    font-size: 14px;
+}
+
+.container {
+    max-width: 1050px;
+    margin: 25px auto;
+    padding: 15px;
+}
+
+.test-heading {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+    box-shadow: 0 3px 12px #0000000d;
+}
+
+.test-heading h1 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.test-heading p {
+    color: #64748b;
+    line-height: 1.6;
+}
+
+.test-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+}
+
+.info-box {
+    background: #edf3ff;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.timer {
+    color: #d62828;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 1fr 260px;
+    gap: 18px;
+}
+
+.question-box, .side-box {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #0000000d;
+}
+
+.question-number {
+    color: #2563eb;
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+.question-text {
+    font-size: 19px;
+    font-weight: bold;
+    line-height: 1.5;
+    margin-bottom: 22px;
+}
+
+.option {
+    display: block;
+    padding: 14px;
+    border: 1px solid #dbe2ee;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    line-height: 1.4;
+}
+
+.option:hover {
+    background: #edf3ff;
+}
+
+.option.selected {
+    background: #e0ebff;
+    border: 2px solid #2563eb;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+button {
+    border: none;
+    padding: 12px 17px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.primary {
+    background: #2456c5;
+    color: white;
+}
+
+.secondary {
+    background: #e7edf7;
+    color: #17233b;
+}
+
+.review-btn {
+    background: #fff0c2;
+    color: #805500;
+}
+
+.submit-btn {
+    background: #16834a;
+    color: white;
+}
+
+.side-box h3 {
+    margin-bottom: 18px;
+}
+
+.palette {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 9px;
+}
+
+.q-number {
+    background: #e8edf5;
+    color: #26354e;
+    padding: 10px 0;
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: center;
+    font-weight: bold;
+}
+
+.q-number.current {
+    outline: 3px solid #2456c5;
+}
+
+.q-number.answered {
+    background: #16834a;
+    color: white;
+}
+
+.q-number.marked {
+    background: #f0b429;
+    color: #222;
+}
+
+.legend {
+    font-size: 12px;
+    line-height: 2;
+    margin-top: 20px;
+}
+
+.result {
+    display: none;
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    margin-top: 20px;
+}
+
+.result h2 {
+    color: #16834a;
+    margin-bottom: 15px;
+}
+
+.score {
+    font-size: 35px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.review-item {
+    padding: 15px 0;
+    border-bottom: 1px solid #ddd;
+    line-height: 1.6;
+}
+
+.correct {
+    color: #16834a;
+    font-weight: bold;
+}
+
+.wrong {
+    color: #d62828;
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #718096;
+}
+
+@media(max-width: 700px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .header-info {
+        font-size: 12px;
+    }
+
+    .question-box, .side-box {
+        padding: 17px;
+    }
+
+    .question-text {
+        font-size: 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">EduRise</div>
+    <div class="header-info">English Mock Test</div>
+</header>
+
+<main class="container">
+
+<section class="test-heading">
+    <h1>English Practice Test</h1>
+    <p>Test your English grammar, vocabulary and comprehension skills.</p>
+
+    <div class="test-info">
+        <div class="info-box">Questions: 25</div>
+        <div class="info-box">Marks: 50</div>
+        <div class="info-box">Negative: -0.50</div>
+        <div class="info-box timer">
+            Time: <span id="timer">20:00</span>
+        </div>
+    </div>
+</section>
+
+<div class="layout" id="testArea">
+
+<section class="question-box">
+    <div class="question-number" id="questionNumber"></div>
+    <div class="question-text" id="questionText"></div>
+    <div id="options"></div>
+
+    <div class="actions">
+        <button class="secondary" onclick="previousQuestion()">Previous</button>
+        <button class="review-btn" onclick="toggleReview()">Mark for Review</button>
+        <button class="primary" onclick="nextQuestion()">Next</button>
+    </div>
+</section>
+
+<aside class="side-box">
+    <h3>Question Palette</h3>
+    <div class="palette" id="palette"></div>
+
+    <div class="legend">
+        <div>🟢 Answered</div>
+        <div>🟡 Marked for Review</div>
+        <div>🔵 Current Question</div>
+        <div>⚪ Not Visited / Unanswered</div>
+    </div>
+
+    <button class="submit-btn" style="width:100%;margin-top:25px"
+    onclick="submitTest()">Submit Test</button>
+</aside>
+
+</div>
+
+<section class="result" id="result">
+    <h2>Test Completed!</h2>
+    <p>Your English Mock Test Result</p>
+    <div class="score" id="score"></div>
+    <div id="resultDetails"></div>
+    <h3 style="margin-top:25px">Answer Review & Explanations</h3>
+    <div id="reviewAnswers"></div>
+    <button class="primary" onclick="location.reload()" style="margin-top:20px">
+        Restart Test
+    </button>
+</section>
+
+</main>
+
+<footer>EduRise © 2026 | Learn. Practice. Succeed.</footer>
+
+<script>
+const questions = [
+{
+q:"Choose the correct synonym of ABUNDANT.",
+o:["Scarce","Plentiful","Limited","Rare"],
+a:1,e:"Abundant means available in large quantities. Plentiful is its synonym."
+},
+{
+q:"Choose the antonym of TRANSPARENT.",
+o:["Clear","Obvious","Opaque","Bright"],
+a:2,e:"Transparent means allowing light to pass through. Opaque is its opposite."
+},
+{
+q:"She _____ to school every day.",
+o:["go","goes","going","gone"],
+a:1,e:"With a singular subject in the simple present tense, use goes."
+},
+{
+q:"Find the error: He do not know the answer.",
+o:["He","do not","know","the answer"],
+a:1,e:"With He, use does not instead of do not."
+},
+{
+q:"Choose the correctly spelt word.",
+o:["Accomodation","Accommodation","Acommodation","Acomodation"],
+a:1,e:"The correct spelling is Accommodation."
+},
+{
+q:"Choose the correct passive voice: They completed the work.",
+o:["The work completed them.","The work was completed by them.","The work is completed by them.","The work has completing."],
+a:1,e:"Simple past active changes to was/were + past participle in passive voice."
+},
+{
+q:"Choose the correct indirect speech: He said, 'I am tired.'",
+o:["He said that I am tired.","He said that he was tired.","He says he tired.","He said that he is tired."],
+a:1,e:"In reported speech, am generally changes to was and I changes according to the speaker."
+},
+{
+q:"Fill in the blank: He is good _____ mathematics.",
+o:["in","on","at","for"],
+a:2,e:"The correct preposition is good at."
+},
+{
+q:"Choose the one-word substitution: A person who cannot read or write.",
+o:["Literate","Scholar","Illiterate","Orator"],
+a:2,e:"An illiterate person cannot read or write."
+},
+{
+q:"Choose the idiom meaning: Once in a blue moon.",
+o:["Very frequently","Very rarely","Every day","At night"],
+a:1,e:"Once in a blue moon means very rarely."
+},
+{
+q:"Neither Ram nor his friends _____ present.",
+o:["was","is","were","has"],
+a:2,e:"With neither...nor, the verb generally agrees with the nearer subject. Friends is plural."
+},
+{
+q:"Choose the correct article: He is _____ honest man.",
+o:["a","an","the","no article"],
+a:1,e:"Honest begins with a vowel sound, so an is correct."
+},
+{
+q:"Choose the antonym of EXPAND.",
+o:["Increase","Extend","Contract","Enlarge"],
+a:2,e:"Expand means to increase in size; contract means to become smaller."
+},
+{
+q:"Choose the correct sentence.",
+o:["She have finished her work.","She has finished her work.","She having finished work.","She finish her work."],
+a:1,e:"She is singular, so has is correct."
+},
+{
+q:"What is the plural of CRISIS?",
+o:["Crisises","Crisis","Crises","Crisies"],
+a:2,e:"The plural of crisis is crises."
+},
+{
+q:"Fill in the blank: I have been waiting _____ two hours.",
+o:["since","for","from","by"],
+a:1,e:"For is used with a duration of time."
+},
+{
+q:"Choose the synonym of RELUCTANT.",
+o:["Unwilling","Eager","Happy","Certain"],
+a:0,e:"Reluctant means unwilling or hesitant."
+},
+{
+q:"Identify the error: Each of the boys have a book.",
+o:["Each","of the boys","have","a book"],
+a:2,e:"Each is singular. Have should be replaced by has."
+},
+{
+q:"Choose the correct meaning of the idiom: A piece of cake.",
+o:["A difficult task","An easy task","A sweet dish","A costly thing"],
+a:1,e:"A piece of cake means something very easy."
+},
+{
+q:"Choose the correct form: If I _____ rich, I would help the poor.",
+o:["am","was","were","be"],
+a:2,e:"In this hypothetical conditional sentence, were is the standard form."
+},
+{
+q:"Choose the correctly spelt word.",
+o:["Privilege","Privelege","Priviledge","Privillage"],
+a:0,e:"The correct spelling is Privilege."
+},
+{
+q:"Fill in the blank: The train arrived _____ time.",
+o:["at","in","on","by"],
+a:2,e:"On time means at the scheduled time."
+},
+{
+q:"Choose the antonym of OPTIMISTIC.",
+o:["Hopeful","Positive","Pessimistic","Confident"],
+a:2,e:"Optimistic means hopeful; pessimistic means expecting negative outcomes."
+},
+{
+q:"Change into passive voice: Someone has stolen my bag.",
+o:["My bag has been stolen.","My bag was stealing.","My bag is stolen by someone.","My bag has stolen."],
+a:0,e:"Present perfect passive uses has/have + been + past participle."
+},
+{
+q:"Choose the correct sentence.",
+o:["Despite of the rain, we played.","Despite the rain, we played.","In spite the rain, we played.","Although the rain, we played."],
+a:1,e:"Despite is followed directly by a noun phrase, without of."
+}
+];
+
+let current = 0;
+let answers = Array(questions.length).fill(null);
+let marked = Array(questions.length).fill(false);
+let timeLeft = 20 * 60;
+let finished = false;
+
+const $ = id => document.getElementById(id);
+
+function renderPalette() {
+    $("palette").innerHTML = "";
+
+    questions.forEach((q, i) => {
+        const btn = document.createElement("button");
+        btn.className = "q-number";
+        btn.textContent = i + 1;
+
+        if (answers[i] !== null) btn.classList.add("answered");
+        if (marked[i]) btn.classList.add("marked");
+        if (current === i) btn.classList.add("current");
+
+        btn.onclick = () => {
+            current = i;
+            renderQuestion();
+        };
+
+        $("palette").appendChild(btn);
+    });
+}
+
+function renderQuestion() {
+    const q = questions[current];
+
+    $("questionNumber").textContent =
+        "Question " + (current + 1) + " of " + questions.length;
+
+    $("questionText").textContent = q.q;
+    $("options").innerHTML = "";
+
+    q.o.forEach((option, i) => {
+        const label = document.createElement("label");
+        label.className = "option";
+
+        if (answers[current] === i) label.classList.add("selected");
+
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = "answer";
+        radio.value = i;
+        radio.checked = answers[current] === i;
+        radio.style.marginRight = "10px";
+
+        radio.onchange = () => {
+            answers[current] = i;
+            renderQuestion();
+        };
+
+        label.appendChild(radio);
+        label.appendChild(document.createTextNode(option));
+
+        $("options").appendChild(label);
+    });
+
+    renderPalette();
+}
+
+function nextQuestion() {
+    if (current < questions.length - 1) {
+        current++;
+        renderQuestion();
+    }
+}
+
+function previousQuestion() {
+    if (current > 0) {
+        current--;
+        renderQuestion();
+    }
+}
+
+function toggleReview() {
+    marked[current] = !marked[current];
+    renderPalette();
+}
+
+function updateTimer() {
+    if (finished) return;
+
+    const minutes = Math.floor(timeLeft / 60);
+    const seconds = timeLeft % 60;
+
+    $("timer").textContent =
+        String(minutes).padStart(2, "0") + ":" +
+        String(seconds).padStart(2, "0");
+
+    if (timeLeft <= 0) {
+        submitTest(true);
+        return;
+    }
+
+    timeLeft--;
+}
+
+function submitTest(auto = false) {
+    if (finished) return;
+
+    if (!auto) {
+        const confirmSubmit = confirm("Are you sure you want to submit the test?");
+        if (!confirmSubmit) return;
+    }
+
+    finished = true;
+
+    let correct = 0;
+    let wrong = 0;
+    let unanswered = 0;
+
+    questions.forEach((q, i) => {
+        if (answers[i] === null) unanswered++;
+        else if (answers[i] === q.a) correct++;
+        else wrong++;
+    });
+
+    const score = correct * 2 - wrong * 0.5;
+  
+// Save test result in browser
+let history = JSON.parse(localStorage.getItem("eduriseHistory") || "[]");
+
+const resultData = {
+    subject: "English",
+    score: score,
+    total: 50,
+    correct: correct,
+    wrong: wrong,
+    unanswered: unanswered,
+    date: new Date().toLocaleString("en-IN")
+};
+
+history.push(resultData);
+
+localStorage.setItem("eduriseHistory", JSON.stringify(history));
+
+
+    $("testArea").style.display = "none";
+    $("result").style.display = "block";
+
+    $("score").textContent = score + " / 50";
+
+    $("resultDetails").innerHTML =
+        "<p>Correct Answers: <b>" + correct + "</b></p>" +
+        "<p>Wrong Answers: <b>" + wrong + "</b></p>" +
+        "<p>Unanswered: <b>" + unanswered + "</b></p>" +
+        "<p>Negative Marks: <b>" + (wrong * 0.5).toFixed(2) + "</b></p>" +
+        (auto ? "<p>Time is over. Your test was submitted automatically.</p>" : "");
+
+    $("reviewAnswers").innerHTML = "";
+
+    questions.forEach((q, i) => {
+        const yourAnswer = answers[i] === null
+            ? "Not attempted"
+            : q.o[answers[i]];
+
+        const isCorrect = answers[i] === q.a;
+
+        const div = document.createElement("div");
+        div.className = "review-item";
+
+        const title = document.createElement("b");
+        title.textContent = (i + 1) + ". " + q.q;
+
+        const answer = document.createElement("p");
+        answer.textContent = "Your answer: " + yourAnswer;
+        answer.className = isCorrect ? "correct" : "wrong";
+
+        const correctAnswer = document.createElement("p");
+        correctAnswer.textContent = "Correct answer: " + q.o[q.a];
+
+        const explanation = document.createElement("p");
+        explanation.textContent = "Explanation: " + q.e;
+
+        div.append(title, answer, correctAnswer, explanation);
+        $("reviewAnswers").appendChild(div);
+    });
+
+    $("result").scrollIntoView({behavior:"smooth"});
+}
+
+renderQuestion();
+updateTimer();
+const timerInterval = setInterval(() => {
+    if (finished) {
+        clearInterval(timerInterval);
+        return;
+    }
+    updateTimer();
+}, 1000);
+</script>
+
+</body>
+</html>

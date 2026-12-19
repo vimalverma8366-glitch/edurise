@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduRise - Student Signup</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f0f4ff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    background: white;
+    width: 100%;
+    max-width: 420px;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+}
+
+h1 {
+    text-align: center;
+    color: #1746a2;
+}
+
+p {
+    text-align: center;
+    color: #666;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    margin: 9px 0;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 7px;
+    background: #1746a2;
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0d327c;
+}
+
+#message {
+    margin-top: 15px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.login {
+    margin-top: 20px;
+    text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>EduRise</h1>
+    <p>Create Your Student Account</p>
+
+    <form id="signupForm">
+
+        <input type="text" id="name"
+        placeholder="Full Name" required>
+
+        <input type="email" id="email"
+        placeholder="Email Address" required>
+
+        <input type="password" id="password"
+        placeholder="Create Password" required>
+
+        <input type="password" id="confirmPassword"
+        placeholder="Confirm Password" required>
+
+        <select id="exam" required>
+            <option value="">Select Your Exam</option>
+            <option>SSC CGL</option>
+            <option>SSC MTS</option>
+            <option>Railway Group D</option>
+            <option>Banking</option>
+            <option>Other</option>
+        </select>
+
+        <button type="submit">Create Account</button>
+
+    </form>
+
+    <div id="message"></div>
+
+    <div class="login">
+        Already have an account? Login
+    </div>
+
+</div>
+
+<script>
+document.getElementById("signupForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+    const exam = document.getElementById("exam").value;
+
+    const message = document.getElementById("message");
+
+    if (password.length < 8) {
+        message.style.color = "red";
+        message.textContent = "Password कम से कम 8 अक्षर का होना चाहिए।";
+        return;
+    }
+
+    if (password !== confirmPassword) {
+        message.style.color = "red";
+        message.textContent = "दोनों Password मेल नहीं खाते!";
+        return;
+    }
+
+    const user = {
+        name: name,
+        email: email,
+        exam: exam
+    };
+
+    localStorage.setItem("eduriseUser", JSON.stringify(user));
+
+    message.style.color = "green";
+    message.textContent = "Demo Profile Successfully Created!";
+
+});
+</script>
+
+</body>
+</html>

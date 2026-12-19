@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduRise - Reasoning Mock Test</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5fb;font-family:Arial,sans-serif;color:#172554}
+header{background:#123c85;color:white;padding:18px;text-align:center}
+.container{max-width:850px;margin:20px auto;padding:15px}
+.panel{background:white;padding:20px;border-radius:12px;box-shadow:0 3px 12px #0001;margin-bottom:16px}
+.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#timer{font-weight:bold;color:#dc2626}
+#question{font-size:19px;line-height:1.5;margin:20px 0}
+.option{display:block;padding:13px;margin:10px 0;border:1px solid #cbd5e1;border-radius:8px;cursor:pointer}
+.option:has(input:checked){background:#e8f1ff;border-color:#2563eb}
+button{background:#1757ad;color:white;border:0;border-radius:7px;padding:11px 17px;margin:5px;cursor:pointer}
+button:disabled{opacity:.4;cursor:not-allowed}
+.secondary{background:#64748b}
+.review{border-bottom:1px solid #ddd;padding:12px 0}
+.correct{color:green}
+.wrong{color:#dc2626}
+.palette{display:flex;flex-wrap:wrap;gap:7px}
+.palette button{width:38px;height:38px;padding:0;margin:0}
+.active{outline:3px solid #f59e0b}
+</style>
+</head>
+<body>
+
+<header>
+<h1>EduRise</h1>
+<p>SSC CGL - Reasoning Mock Test</p>
+</header>
+
+<div class="container">
+
+<div class="panel top">
+<strong>Question: <span id="number">1</span>/25</strong>
+<strong id="timer">20:00</strong>
+</div>
+
+<div class="panel">
+<div class="palette" id="palette"></div>
+</div>
+
+<div class="panel" id="testArea">
+<h3 id="question"></h3>
+<div id="options"></div>
+
+<button class="secondary" onclick="previous()">Previous</button>
+<button onclick="next()">Next</button>
+<button class="secondary" onclick="markReview()">Mark for Review</button>
+<button onclick="submitTest()">Submit Test</button>
+</div>
+
+<div class="panel" id="result" style="display:none">
+<h2>Test Result</h2>
+<h2 id="score"></h2>
+<div id="details"></div>
+<h3>Answer Review</h3>
+<div id="review"></div>
+<button onclick="location.href='dashboard.html'">Dashboard</button>
+<button onclick="location.reload()">Retake Test</button>
+</div>
+
+</div>
+
+<script>
+const questions=[
+{q:"2, 4, 8, 16, ?",o:["24","32","30","36"],a:1,e:"हर संख्या दोगुनी हो रही है।"},
+{q:"यदि CAT = DBU, तो DOG = ?",o:["EPH","EOG","FPH","DPH"],a:0,e:"हर अक्षर के बाद वाला अक्षर लिया गया है।"},
+{q:"विषम चुनें।",o:["सेब","आम","आलू","केला"],a:2,e:"आलू सब्जी है, बाकी फल हैं।"},
+{q:"A, C, E, G, ?",o:["H","I","J","K"],a:1,e:"एक अक्षर छोड़कर अगला अक्षर।"},
+{q:"5, 10, 20, 40, ?",o:["50","60","80","100"],a:2,e:"हर बार 2 से गुणा।"},
+{q:"यदि NORTH को OPSUI लिखें, तो SOUTH कैसे लिखेंगे?",o:["TPVUI","TPVTH","SPVUI","TQVUI"],a:0,e:"हर अक्षर में एक जोड़ें।"},
+{q:"विषम संख्या चुनें।",o:["9","16","25","30"],a:3,e:"पहली तीन पूर्ण वर्ग हैं।"},
+{q:"एक व्यक्ति उत्तर की ओर देख रहा है। दाएँ मुड़ने पर किस दिशा में होगा?",o:["पूर्व","पश्चिम","दक्षिण","उत्तर"],a:0,e:"उत्तर के दाईं ओर पूर्व होता है।"},
+{q:"1, 4, 9, 16, ?",o:["20","25","36","30"],a:1,e:"1², 2², 3², 4², 5²।"},
+{q:"पुस्तक : पढ़ना :: भोजन : ?",o:["लिखना","खाना","चलना","सोना"],a:1,e:"पुस्तक पढ़ी जाती है, भोजन खाया जाता है।"},
+{q:"यदि आज सोमवार है, तो 10 दिन बाद कौन-सा दिन होगा?",o:["बुधवार","गुरुवार","शुक्रवार","शनिवार"],a:1,e:"10 दिन बाद गुरुवार होगा।"},
+{q:"3, 6, 11, 18, ?",o:["25","27","29","30"],a:1,e:"अंतर 3, 5, 7, 9 है।"},
+{q:"विषम चुनें।",o:["त्रिभुज","वर्ग","वृत्त","आयत"],a:2,e:"वृत्त में कोई सीधी भुजा नहीं होती।"},
+{q:"यदि A=1, B=2, तो E का मान?",o:["3","4","5","6"],a:2,e:"अक्षरों के क्रम के अनुसार E=5।"},
+{q:"10, 20, 30, 40, ?",o:["45","50","55","60"],a:1,e:"हर बार 10 जोड़ें।"},
+{q:"राम, श्याम का भाई है। श्याम, मोहन का पिता है। राम, मोहन का क्या हुआ?",o:["पिता","चाचा","भाई","दादा"],a:1,e:"पिता का भाई चाचा होता है।"},
+{q:"कौन-सा शब्द अलग है?",o:["जनवरी","मार्च","रविवार","अप्रैल"],a:2,e:"रविवार सप्ताह का दिन है।"},
+{q:"100, 90, 80, 70, ?",o:["50","55","60","65"],a:2,e:"हर बार 10 घटता है।"},
+{q:"यदि 4 + 3 = 25 और 5 + 2 = 29, तो 3 + 2 = ?",o:["13","15","11","17"],a:0,e:"पहली संख्या का वर्ग और दूसरी का वर्ग जोड़ें: 9+4=13।"},
+{q:"घड़ी में 3 बजे घंटे और मिनट की सुई के बीच कोण?",o:["60°","90°","120°","180°"],a:1,e:"3 बजे कोण 90 डिग्री होता है।"},
+{q:"B, D, F, H, ?",o:["I","J","K","L"],a:1,e:"एक अक्षर छोड़कर क्रम है।"},
+{q:"एक पंक्ति में रवि बाएँ से 7वाँ और दाएँ से 9वाँ है। कुल कितने व्यक्ति?",o:["14","15","16","17"],a:1,e:"7+9-1=15।"},
+{q:"2, 6, 12, 20, ?",o:["28","30","32","36"],a:1,e:"अंतर 4, 6, 8, 10 है।"},
+{q:"यदि कल शुक्रवार था, तो परसों कौन-सा दिन होगा?",o:["शनिवार","रविवार","सोमवार","मंगलवार"],a:2,e:"आज शनिवार है, परसों सोमवार होगा।"},
+{q:"विषम चुनें।",o:["121","144","169","180"],a:3,e:"पहली तीन पूर्ण वर्ग हैं।"}
+];
+
+let current=0,answers=Array(25).fill(null),marked=Array(25).fill(false),finished=false,time=1200;
+
+const $=id=>document.getElementById(id);
+
+function render(){
+if(finished)return;
+const q=questions[current];
+$("number").textContent=current+1;
+$("question").textContent=(current+1)+". "+q.q;
+$("options").innerHTML="";
+q.o.forEach((option,i)=>{
+const label=document.createElement("label");
+label.className="option";
+label.innerHTML='<input type="radio" name="answer" value="'+i+'" '+(answers[current]===i?"checked":"")+'> '+option;
+label.querySelector("input").addEventListener("change",()=>{answers[current]=i;renderPalette()});
+$("options").appendChild(label);
+});
+renderPalette();
+}
+
+function renderPalette(){
+$("palette").innerHTML="";
+questions.forEach((q,i)=>{
+const b=document.createElement("button");
+b.textContent=i+1;
+b.style.background=marked[i]?"#d97706":answers[i]!==null?"#15803d":"#64748b";
+if(i===current)b.classList.add("active");
+b.onclick=()=>{current=i;render()};
+$("palette").appendChild(b);
+});
+}
+
+function next(){if(current<24){current++;render()}}
+function previous(){if(current>0){current--;render()}}
+function markReview(){marked[current]=!marked[current];renderPalette()}
+
+function updateTimer(){
+let m=Math.floor(time/60),s=time%60;
+$("timer").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+}
+
+function submitTest(auto=false){
+if(finished)return;
+if(!auto&&!confirm("Are you sure you want to submit the test?"))return;
+finished=true;
+clearInterval(timerInterval);
+let correct=0,wrong=0,unanswered=0;
+questions.forEach((q,i)=>{
+if(answers[i]===null)unanswered++;
+else if(answers[i]===q.a)correct++;
+else wrong++;
+});
+const score=correct*2-wrong*0.5;
+let history=JSON.parse(localStorage.getItem("eduriseHistory")||"[]");
+history.push({subject:"SSC CGL Reasoning",score,total:50,correct,wrong,unanswered,date:new Date().toLocaleString("en-IN")});
+localStorage.setItem("eduriseHistory",JSON.stringify(history));
+
+$("testArea").style.display="none";
+$("score").textContent=score+" / 50";
+$("details").innerHTML="Correct: "+correct+" | Wrong: "+wrong+" | Unanswered: "+unanswered;
+$("result").style.display="block";
+
+questions.forEach((q,i)=>{
+const div=document.createElement("div");
+div.className="review";
+div.innerHTML="<b>"+(i+1)+". "+q.q+"</b><p>Your answer: "+(answers[i]===null?"Not attempted":q.o[answers[i]])+"</p><p>Correct answer: "+q.o[q.a]+"</p><p>"+q.e+"</p>";
+$("review").appendChild(div);
+});
+$("result").scrollIntoView({behavior:"smooth"});
+}
+
+const timerInterval=setInterval(()=>{
+if(finished)return;
+time--;
+updateTimer();
+if(time<=0)submitTest(true);
+},1000);
+
+render();
+updateTimer();
+</script>
+</body>
+</html>
