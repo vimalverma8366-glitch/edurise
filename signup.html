@@ -121,9 +121,39 @@ button:hover {
 
 </div>
 
-<script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+import {
+    getAuth,
+    createUserWithEmailAndPassword
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+import {
+    getFirestore,
+    doc,
+    setDoc
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+// Firebase Configuration
+const firebaseConfig = {
+    apiKey: "AIzaSyBbJ6roOz2Blil5efEbiEgOPBKNinwgNU4",
+    authDomain: "edurise-57d17.firebaseapp.com",
+    projectId: "edurise-57d17",
+    storageBucket: "edurise-57d17.firebasestorage.app",
+    messagingSenderId: "923598254709",
+    appId: "1:923598254709:web:47a19a6edcb724437d3e3c",
+    measurementId: "G-5MWSKBLDJN"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+// Signup Form
 document.getElementById("signupForm")
-.addEventListener("submit", function(event) {
+.addEventListener("submit", async function(event) {
 
     event.preventDefault();
 
@@ -132,7 +162,6 @@ document.getElementById("signupForm")
     const password = document.getElementById("password").value;
     const confirmPassword = document.getElementById("confirmPassword").value;
     const exam = document.getElementById("exam").value;
-
     const message = document.getElementById("message");
 
     if (password.length < 8) {
@@ -147,17 +176,54 @@ document.getElementById("signupForm")
         return;
     }
 
-    const user = {
-        name: name,
-        email: email,
-        exam: exam
-    };
+    message.style.color = "blue";
+    message.textContent = "Account बनाया जा रहा है...";
 
-    localStorage.setItem("eduriseUser", JSON.stringify(user));
+    try {
+        // Create Firebase Account
+        const result = await createUserWithEmailAndPassword(
+            auth,
+            email,
+            password
+        );
 
-    message.style.color = "green";
-    message.textContent = "Demo Profile Successfully Created!";
+        const user = result.user;
 
+        // Save Student Profile in Firestore
+        const userData = {
+            name: name,
+            email: user.email,
+            exam: exam
+        };
+
+        await setDoc(doc(db, "students", user.uid), userData);
+
+        // Save login information for EduRise dashboard
+        localStorage.setItem(
+            "eduriseUser",
+            JSON.stringify(userData)
+        );
+
+        message.style.color = "green";
+        message.textContent = "Account Successfully Created!";
+
+        setTimeout(() => {
+            window.location.href = "dashboard.html";
+        }, 1000);
+
+    } catch (error) {
+        console.error(error);
+
+        message.style.color = "red";
+
+        if (error.code === "auth/email-already-in-use") {
+            message.textContent = "यह Email पहले से Registered है।";
+        } else if (error.code === "auth/weak-password") {
+            message.textContent = "कृपया मजबूत Password बनाएं।";
+        } else {
+            message.textContent = "Error: " + error.message;
+        }
+    }
 });
 </script>
 
